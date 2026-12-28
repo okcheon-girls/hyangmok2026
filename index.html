@@ -20,16 +20,15 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Gothic A1',system-ui,sans-serif;overflow-x:clip}
-.stripes{position:fixed;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(135deg,transparent 0 26px,rgba(18,140,255,.035) 26px 27px)}
+body{margin:0;background:var(--bg) repeating-linear-gradient(135deg,transparent 0 26px,rgba(18,140,255,.035) 26px 27px);color:var(--ink);font:16px/1.6 'Gothic A1',system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:480px;margin:0 auto;padding-bottom:92px}
 .proof{background:#fff4bf;color:#5a4300;font-size:13px;text-align:center;padding:7px 12px}
 .cover{position:relative;background:linear-gradient(180deg,#a9dcff 0%,#d9f0ff 48%,#f5fbff 100%);color:#1d2b45;overflow:hidden;padding:30px 22px 66px}
 .cover svg.deco{position:absolute;inset:0;width:100%;height:100%}
 .kick{position:relative;display:inline-block;background:var(--grad);color:#fff;font-size:13px;font-weight:800;padding:4px 16px;clip-path:var(--para);letter-spacing:.02em}
 .en{position:relative;margin:14px 0 0;font:italic 800 13px/1 'Exo 2',sans-serif;letter-spacing:.2em;color:#0b7fe0}
-h1{position:relative;margin:14px 0 10px;font:900 clamp(42px,12.5vw,56px)/1.08 'Gothic A1',sans-serif;letter-spacing:-.02em}
-h1 small{display:block;font-size:.4em;font-weight:800;color:#0b7fe0;margin-bottom:8px;letter-spacing:0}
+h1{position:relative;margin:8px 0 6px;font:900 clamp(48px,14vw,62px)/1 'Gothic A1',sans-serif;letter-spacing:-.02em}
+h1 small{display:block;font-size:.36em;font-weight:800;color:#0b7fe0;margin-bottom:8px;letter-spacing:0}
 h1 span{display:inline-block;transform:skewX(-7deg);text-shadow:0 3px 0 #fff,4px 6px 0 rgba(18,140,255,.22)}
 .slogan{position:relative;font-size:15px;font-weight:600;color:#3c4d6b;margin:0}
 .facts{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
@@ -151,112 +150,96 @@ nav.tabs.hint{box-shadow:0 -6px 24px rgba(18,140,255,.45)}
 @media(prefers-reduced-motion:no-preference){.bt-spot::after{animation:ring 1.4s ease-out infinite}.bt-finger{animation:tap 1.4s ease-in-out infinite}}
 @keyframes ring{0%{transform:scale(1);opacity:1}100%{transform:scale(1.18);opacity:0}}
 @keyframes tap{0%,100%{transform:translate(0,0)}45%{transform:translate(-4px,-8px)}55%{transform:translate(-4px,-8px) scale(.9)}}
-.h2row{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.helpbtn{flex:none;display:flex;align-items:center;gap:6px;border:0;min-height:40px;padding:0 18px 0 16px;background:var(--yel);color:#1d2b45;font:800 14px 'Gothic A1';cursor:pointer;clip-path:var(--para)}
-.helpbtn svg{width:18px;height:18px}
-.help p{margin:0 0 12px;font-size:15px}
+.help{margin-top:16px}
+.help b{display:block;font-weight:800;margin-bottom:2px}
+.help p{margin:0 0 12px;font-size:14px;color:var(--sub)}
 .help .hb{display:grid;gap:8px}
 .help button{display:flex;align-items:center;gap:10px;width:100%;border:0;min-height:48px;padding:0 20px;background:var(--chip);color:var(--ink);font:800 15px 'Gothic A1';text-align:left;cursor:pointer;clip-path:var(--para)}
 .help button svg{flex:none;width:20px;height:20px;color:var(--blue)}
-.splash{position:fixed;inset:0;z-index:50;background:linear-gradient(180deg,#bfe5ff 0%,#e8f6ff 60%,#f5fbff 100%);display:grid;place-items:center;cursor:pointer;transition:opacity .45s ease}
-.splash.out{opacity:0}
-.intro .cover h1>span{visibility:hidden}
-.pre .cover .kick,.pre .cover h1 small,.pre .cover .slogan,.pre .cover .facts,.pre .cover svg.deco .big31,.pre #slant,.pre main,.pre nav.tabs,.pre .snow{opacity:0}
-.fly{position:fixed;z-index:60;margin:0;pointer-events:none;color:#1d2b45}
-.fly small{visibility:hidden}
-.edge{position:fixed;left:0;top:0;height:3px;background:#128cff;z-index:55;transform-origin:0 50%;pointer-events:none}
-.splash .morph{position:relative;width:340px;height:130px}
-.splash .morph .ln{display:inline-block;transform:skewX(-7deg);text-shadow:0 3px 0 #fff,4px 6px 0 rgba(18,140,255,.22)}
-.splash .morph>span{position:absolute;inset:0;display:grid;place-items:center;font:900 50px/1.08 'Gothic A1',sans-serif;color:#1d2b45;letter-spacing:-.02em;user-select:none;text-align:left}
-.splash .mq{position:absolute;left:0;right:0;bottom:calc(50% - 108px);overflow:hidden;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent)}
-.splash .mq div{display:flex;width:max-content;animation:mq 9s linear infinite}
-.splash .mq span{flex:none;padding-right:24px;font:italic 800 12px/1 'Exo 2','Gothic A1',sans-serif;letter-spacing:.18em;color:#0b7fe0}
-@keyframes mq{to{transform:translateX(-50%)}}
-.splash .bar{position:absolute;left:50%;bottom:calc(50% - 84px);width:120px;height:3px;margin-left:-60px;background:#d6ebff}
-.splash .bar i{display:block;height:100%;width:0;background:#128cff;transition:width 1.45s cubic-bezier(.3,.1,.3,1)}
-.splash.go .bar i{width:100%}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--card);border-top:3px solid #128cff;box-shadow:0 -4px 16px rgba(18,140,255,.12);padding:6px max(8px,calc((100vw - 480px)/2)) max(6px,env(safe-area-inset-bottom))}
-nav.tabs div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+nav.tabs div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
 nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--sub);font-size:12px;font-weight:800;min-height:52px;justify-content:center;clip-path:var(--para)}
 nav.tabs a svg{width:24px;height:24px}
 nav.tabs a[aria-current=page]{color:#fff;background:var(--grad)}
-button.room b{overflow-wrap:anywhere}
 </style>
-<style>.nosplash .splash{display:none}</style><script>try{if(localStorage.getItem('hm_splash')==='1')document.documentElement.classList.add('nosplash')}catch(e){}</script>
 </head>
 <body>
-<div class="splash" id="splash" role="presentation" aria-hidden="true">
-  <svg width="0" height="0" style="position:absolute"><filter id="thr"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 255 -140"/></filter></svg>
-  <div class="morph"><span id="mA"><span style="display:block"><span class="ln">동동축제</span><br><span class="ln">&amp; 향목축제</span></span></span></div>
-  <div class="bar"><i></i></div>
-  <div class="mq"><div><span>HYANGMOK FESTIVAL 2026</span> <span>HYANGMOK FESTIVAL 2026</span> <span>HYANGMOK FESTIVAL 2026</span> <span>HYANGMOK FESTIVAL 2026</span><span>HYANGMOK FESTIVAL 2026</span> <span>HYANGMOK FESTIVAL 2026</span> <span>HYANGMOK FESTIVAL 2026</span> <span>HYANGMOK FESTIVAL 2026</span></div></div>
-</div>
-<div class="stripes" aria-hidden="true"></div>
 <div class="wrap">
+  <div class="proof">결재용 견본 · 공연·부스는 2025년 예시</div>
   <header class="cover">
     <svg class="deco" viewBox="0 0 400 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <text class="big31" x="396" y="262" text-anchor="end" font-family="'Exo 2',sans-serif" font-style="italic" font-weight="800" font-size="200" fill="#128cff" opacity=".09">31</text>
-      <defs>
-        <linearGradient id="beamG" gradientUnits="userSpaceOnUse" x1="345" y1="-40" x2="140" y2="420"><stop id="bs1" offset="1" stop-color="#fff"/><stop id="bs2" offset="1" stop-color="#000"/></linearGradient>
-        <linearGradient id="glowG" gradientUnits="userSpaceOnUse" x1="345" y1="-40" x2="140" y2="420"><stop id="gs1" offset="1" stop-color="#000"/><stop id="gs2" offset="1" stop-color="#fff"/><stop id="gs3" offset="1" stop-color="#000"/></linearGradient>
-        <mask id="beamM" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="380"><rect width="400" height="380" fill="url(#beamG)"/></mask>
-        <mask id="glowM" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="380"><rect width="400" height="380" fill="url(#glowG)"/></mask>
-      </defs>
-      <g mask="url(#beamM)">
-        <path class="beam" d="M262 0 L400 0 L400 380 L112 380 Z" fill="#fff" opacity=".32"/>
-        <path class="beam" d="M310 0 L346 0 L196 380 L160 380 Z" fill="#fff" opacity=".45"/>
+      <text x="396" y="262" text-anchor="end" font-family="'Exo 2',sans-serif" font-style="italic" font-weight="800" font-size="200" fill="#128cff" opacity=".09">31</text>
+      <path d="M262 0 H400 V380 H112Z" fill="#fff" opacity=".32"/>
+      <path d="M310 0 H346 L196 380 H160Z" fill="#fff" opacity=".45"/>
+      <g fill="none" stroke="#128cff" stroke-width="1.6" opacity=".4">
+        <path d="M336 52 L364 100 H308Z"/><path d="M34 214 L52 245 H16Z"/>
+        <circle cx="352" cy="196" r="32"/><circle cx="352" cy="196" r="20"/>
+        <path d="M300 300 H380 M316 312 H392"/>
       </g>
-      <g mask="url(#glowM)" opacity=".55">
-        <path d="M262 0 L400 0 L400 380 L112 380 Z" fill="#fff"/>
-      </g>
+      <g fill="#128cff" opacity=".2"><path d="M262 120 L282 154 H242Z"/><path d="M70 300 L88 330 H52Z"/></g>
       <path d="M0 336 L400 286 V380 H0Z" fill="var(--bg)"/>
-      <path id="slant" d="M0 336 L400 286" stroke="#128cff" stroke-width="3" fill="none"/>
+      <path d="M0 336 L400 286" stroke="#128cff" stroke-width="3"/>
     </svg>
     <div class="snow" id="snow" aria-hidden="true"></div>
-    <div class="kick">2026학년도 옥천여자중학교</div>
-    <h1><small>제31회</small><span>동동축제</span><br><span>&amp; 향목축제</span></h1>
+    <div class="kick">옥천여자중학교 · 2026학년도</div>
+    <p class="en">HYANGMOK FESTIVAL 2026</p>
+    <h1><small>제31회 동동축제 &amp;</small><span>향목축제</span></h1>
     <p class="slogan">배움의 씨앗을 싹틔우고, 미래를 꽃피우다</p>
     <div class="facts"><span class="y">12월 29일(화)</span><span>교내 · 강당</span></div>
   </header>
 
   <main>
     <section id="invite" aria-labelledby="h-invite">
-      <div class="h2row"><h2 id="h-invite" data-en="INVITATION">초대합니다</h2>
-        <button type="button" class="helpbtn" id="help-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg>도움말</button></div>
+      <h2 id="h-invite" data-en="INVITATION">초대합니다</h2>
       <div class="card letter">
         <p>2026학년도 한 해를 마무리해 가는 이즈음, 본교 학생들이 학교생활 속에서 꾸준히 쌓아 온 노력과 열정을 바탕으로 자신의 꿈과 재능을 마음껏 펼칠 수 있는 동아리 축제와 향목축제를 준비하였습니다.</p>
         <p>바쁘시더라도 함께하시어 학생들에게 아낌없는 격려와 박수를 보내 주시고, 미래의 주인공으로 성장할 학생들에게 용기와 응원의 힘을 보태 주시기 바랍니다.</p>
         <div class="busk"><dl>
-          <dt>동아리 축제</dt><dd>2026. 12. 29.(화) <span style="white-space:nowrap">08:30 ~ 12:20</span></dd>
-          <dt>향목축제</dt><dd>2026. 12. 29.(화) <span style="white-space:nowrap">13:20 ~ 15:55</span></dd>
+          <dt>동아리 축제</dt><dd>2026. 12. 29.(화) 8:30 ~ 12:20</dd>
+          <dt>향목축제</dt><dd>2026. 12. 29.(화) 13:20 ~ 15:55</dd>
           <dt>장소</dt><dd>옥천여자중학교 교내</dd>
         </dl></div>
+        <div class="sign">
+          <div><span>옥천여자중학교장</span></div>
+          <div><span>학생회장 · 운영위원장 · 학부모회장</span></div>
+        </div>
+      </div>
+      <p class="note">이름은 확정 후 넣습니다.</p>
+      <div class="card help" aria-labelledby="h-help">
+        <b id="h-help">도움말</b>
+        <p>팜플렛 사용법을 다시 보고 싶으면 눌러 보세요.</p>
+        <div class="hb">
+          <button type="button" id="help-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="14" width="18" height="7" rx="1"/><path d="M8 10l4-4 4 4M12 6v6"/></svg>메뉴 사용법 다시 보기</button>
+          <button type="button" id="help-booth"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><path d="M15 15l5 5M15 15h4M15 15v4"/></svg>부스 지도 사용법 다시 보기</button>
+        </div>
       </div>
     </section>
     <section id="schedule" aria-labelledby="h-schedule" hidden>
       <h2 id="h-schedule" data-en="SCHEDULE">하루 일정</h2>
+      <p class="lead">오전에는 동아리 부스 체험, 오후에는 강당에서 향목축제 공연이 열려요.</p>
       <div class="day">오전 · 동동축제</div>
       <ol class="tl" id="tl-am"></ol>
       <div class="day">점심</div>
       <ol class="tl" id="tl-noon"></ol>
       <div class="day">오후 · 향목축제</div>
       <ol class="tl" id="tl-pm"></ol>
+      <p class="note">시간은 2025년 일정 기준이며, 확정되면 바뀔 수 있어요.</p>
     </section>
 
     <section id="stage" aria-labelledby="h-stage" hidden>
       <h2 id="h-stage" data-en="STAGE">장기자랑 공연 순서</h2>
-      <p class="lead">공연마당 13:20 ~ 15:55 · 강당</p>
+      <p class="lead">공연마당 13:20 ~ 15:25 · 강당</p>
       <div class="seg" role="group" aria-label="공연 부">
         <button type="button" data-part="1" aria-pressed="true">1부</button>
         <button type="button" data-part="2" aria-pressed="false">2부</button>
       </div>
       <ol class="acts" id="acts"></ol>
-      <p class="note">※ 사정에 따라 순서가 바뀔 수 있어요.</p>
+      <p class="note">견본에는 2025년 공연 순서를 넣었어요. 참가자 이름은 작년처럼 가운데를 가립니다.</p>
     </section>
 
     <section id="booths" aria-labelledby="h-booths" hidden>
       <h2 id="h-booths" data-en="BOOTH MAP">동아리 부스</h2>
-      <p class="lead">체험 1부 09:20~10:40 · 체험 2부 10:40~12:00<br>색이 칠해진 칸을 누르면 부스 안내가 나와요.</p>
+      <p class="lead">체험 1부 9:20~10:40 · 체험 2부 10:40~12:00<br>색이 칠해진 칸을 누르면 부스 안내가 나와요.</p>
       <div class="seg" role="group" aria-label="보기 방식">
         <button type="button" data-mode="map" aria-pressed="true">학교 지도</button>
         <button type="button" data-mode="list" aria-pressed="false">목록</button>
@@ -265,9 +248,25 @@ button.room b{overflow-wrap:anywhere}
       <div class="chips" id="bldg" role="group" aria-label="건물"></div>
       <div id="map"></div>
       <div class="booths" id="blist" hidden></div>
-      <p class="note">2026 동아리 체험부스 운영표(33곳) 기준이에요.</p>
+      <p class="note">견본에는 2025년 부스 배치를 넣었어요.</p>
     </section>
 
+    <section id="busking" aria-labelledby="h-busking" hidden>
+      <h2 id="h-busking" data-en="BUSKING">점심 버스킹</h2>
+      <p class="lead">점심 먹고 강당으로 놀러 오세요.</p>
+      <div class="card busk">
+        <span class="pill">자유 관람</span>
+        <dl>
+          <dt>시간</dt><dd>점심시간 12:20 ~ 12:50</dd>
+          <dt>장소</dt><dd>강당</dd>
+          <dt>공연</dt><dd>1학년 댄스반 · 2, 3학년 댄스반 · 밴드부</dd>
+        </dl>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <b>간식코너</b>
+        <p style="margin:4px 0 0;font-size:15px">학부모회가 떡볶이와 어묵을 준비해요. (2025년 예시)</p>
+      </div>
+    </section>
 
   </main>
 </div>
@@ -275,7 +274,7 @@ button.room b{overflow-wrap:anywhere}
 <div class="coach" id="coach" hidden>
   <div class="bubble" role="dialog" aria-modal="false" aria-labelledby="coach-t">
     <b id="coach-t">메뉴는 아래에 있어요</b>
-    <p>초대 · 일정 · 부스 · 공연을 눌러 보세요.</p>
+    <p>초대 · 일정 · 부스 · 공연 · 버스킹을 눌러 보세요.</p>
     <div class="swipe" aria-hidden="true"><span>←</span><span class="track"><span class="dot"></span></span><span>→</span></div>
     <p style="text-align:center;font-size:14px;color:var(--sub);margin-top:-6px">화면을 좌우로 밀어도 넘어가요</p>
     <button type="button" id="coach-ok">알겠어요</button>
@@ -286,6 +285,7 @@ button.room b{overflow-wrap:anywhere}
   <a href="#schedule" data-v="schedule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>일정</a>
   <a href="#booths" data-v="booths"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10l2-6h12l2 6"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>부스</a>
   <a href="#stage" data-v="stage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v11"/><circle cx="12" cy="17" r="3"/><path d="M8 7h8"/></svg>공연</a>
+  <a href="#busking" data-v="busking"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>버스킹</a>
 </div></nav>
 
 <script>
@@ -293,159 +293,95 @@ button.room b{overflow-wrap:anywhere}
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-/* 로딩 표지: 제목이 떠오른 뒤, 배경이 표지 모양으로 줄어들며 이어짐 */
-let splashOn=false, splashEnd=()=>{};
-const splashReady=new Promise(res=>{
-  const sp=$('splash'), root=document.documentElement;
-  let seenSp=false; try{ seenSp=localStorage.getItem('hm_splash')==='1'; localStorage.setItem('hm_splash','1'); }catch(e){}
-  if(seenSp || matchMedia('(prefers-reduced-motion: reduce)').matches || !document.body.animate){ sp.remove(); res(); return; }
-  splashOn=true; root.style.overflow='hidden'; root.classList.add('intro','pre');
-  for(const id of ['bs1','bs2','gs1','gs2','gs3']) $(id).setAttribute('offset','0');
-  const h1=document.querySelector('.cover h1'), cs=getComputedStyle(h1), A=$('mA');
-  Object.assign(A.style,{fontSize:cs.fontSize,lineHeight:cs.lineHeight,letterSpacing:cs.letterSpacing});
-  const lines=A.querySelectorAll('.ln');
-  lines.forEach((l,i)=>l.animate([{transform:'translateY(22px) skewX(-7deg)',opacity:0,filter:'blur(6px)'},{transform:'skewX(-7deg)',opacity:1,filter:'blur(0)'}],
-    {duration:620,delay:120+i*140,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}));
-  requestAnimationFrame(()=>sp.classList.add('go'));
-  let ended=false;
-  const union=els=>[...els].map(x=>x.getBoundingClientRect()).reduce((a,r)=>({l:Math.min(a.l,r.left),t:Math.min(a.t,r.top),r:Math.max(a.r,r.right),b:Math.max(a.b,r.bottom)}),{l:1e9,t:1e9,r:-1e9,b:-1e9});
-  splashEnd=()=>{ if(ended) return; ended=true; clearTimeout(tm);
-    lines.forEach(l=>l.getAnimations().forEach(x=>x.finish()));
-    const D=950, EASE='cubic-bezier(.65,0,.25,1)';
-    const from=union(lines), hr=h1.getBoundingClientRect(), u=union(h1.querySelectorAll(':scope>span'));
-    const sl=$('slant'), ln=sl.getBoundingClientRect(), yL=ln.bottom-1.5, yR=ln.top+1.5, W=innerWidth, H=innerHeight;
-    // 제목: 같은 크기로 자리만 이동
-    const fly=h1.cloneNode(true); fly.classList.add('fly'); fly.setAttribute('aria-hidden','true');
-    Object.assign(fly.style,{left:hr.left+'px',top:hr.top+'px',width:hr.width+'px',transformOrigin:`${u.l-hr.left}px ${u.t-hr.top}px`});
-    const k=(from.b-from.t)/(u.b-u.t), t0=`translate(${from.l-u.l}px,${from.t-u.t}px) scale(${k})`;
-    fly.style.transform=t0; document.body.appendChild(fly); A.style.visibility='hidden';
-    fly.animate([{transform:t0},{transform:'none'}],{duration:D,easing:EASE,fill:'forwards'});
-    // 배경 아래 가장자리가 그대로 표지의 파란 사선이 됨
-    for(const x of sp.querySelectorAll('.bar,.mq')) x.animate([{opacity:1},{opacity:0}],{duration:200,fill:'forwards'});
-    sp.animate([{clipPath:`polygon(0 0,${W}px 0,${W}px ${H}px,0 ${H}px)`},{clipPath:`polygon(0 0,${W}px 0,${W}px ${yR}px,0 ${yL}px)`}],{duration:D,easing:EASE,fill:'forwards'});
-    sp.animate([{opacity:1},{opacity:1,offset:.7},{opacity:0}],{duration:D+200,easing:'linear',fill:'forwards'});
-    const edge=document.createElement('div'); edge.className='edge'; edge.style.width=W+'px'; document.body.appendChild(edge);
-    const ang=Math.atan2(yR-yL,W)*180/Math.PI, len=Math.hypot(W,yR-yL)/W;
-    edge.animate([{transform:`translateY(${H-1.5}px)`},{transform:`translateY(${yL-1.5}px) rotate(${ang}deg) scaleX(${len})`}],{duration:D,easing:EASE,fill:'forwards'});
-    // 표지 장식은 부드럽게 나타나기
-    const cv=document.querySelector('.cover');
-    const go=(sel,kf,delay,dur=600)=>cv.querySelectorAll(sel).forEach((el,i)=>el.animate(kf,{duration:dur,delay:delay+i*140,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}));
-    // 빛줄기: 오른쪽 위에서 사선을 따라 빛이 비춰 내려오듯 스르륵 밝아지기
-    { const st=['bs1','bs2','gs1','gs2','gs3'].map($), DUR=2100, DL=150; let b0=null;
-      const ez=x=>1-Math.pow(1-x,2.2);
-      const step=ts=>{ if(b0===null) b0=ts; const t=Math.min(Math.max((ts-b0-DL)/DUR,0),1), a=-0.5+1.7*ez(t), c=a+0.18;
-        const v=[a,a+0.5,c-0.15,c,c+0.15].map(x=>Math.min(Math.max(x,0),1));
-        st.forEach((el,i)=>el.setAttribute('offset',v[i]));
-        if(t<1) requestAnimationFrame(step); else st.forEach(el=>el.setAttribute('offset','1')); };
-      requestAnimationFrame(step); }
-    go('svg.deco .big31',[{opacity:0},{opacity:.09}],550,900);
-    go('.kick',[{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],600);
-    go('h1 small',[{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],660);
-    go('.slogan',[{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],720);
-    go('.facts span',[{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],780);
-    go('.snow',[{opacity:0},{opacity:1}],800,700);
-    document.querySelector('main').animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:500,delay:850,easing:'ease-out',fill:'backwards'});
-    document.querySelector('nav.tabs').animate([{transform:'translateY(100%)'},{transform:'none'}],{duration:450,delay:880,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'});
-    const pre=[...document.querySelectorAll('.cover .kick,.cover h1 small,.cover .slogan,.cover .facts,main,nav.tabs')];
-    root.classList.remove('pre'); sl.style.opacity='0';
-    setTimeout(()=>{ sl.style.opacity=''; edge.remove(); root.classList.remove('intro'); root.style.overflow=''; fly.remove(); },D+10);
-    setTimeout(()=>{ sp.remove(); splashOn=false; res(); },D+220); };
-  const tm=setTimeout(splashEnd,1600);
-  sp.addEventListener('click',splashEnd);
-  document.addEventListener('keydown',function kd(){ document.removeEventListener('keydown',kd); splashEnd(); });
-});
 const FEST = '2026-12-29';
 const SCHED = {
-  am: [['08:30','조회','출석 확인 · 각 반 교실'],['08:40','부스 준비','부스 설치 · 소속 동아리실'],
-       ['09:20','체험 1부','A팀 부스 운영 / B팀 체험'],['10:40','체험 2부','B팀 부스 운영 / A팀 체험'],['12:00','부스 정리','각 동아리실']],
-  noon:[['12:20','점심 식사','각 반 교실']],
-  pm: [['13:20','공연마당','장기자랑 및 레크리에이션 · 강당 · 15:55 마침']]
+  am: [['8:30','조회','출석 확인 · 각 반 교실'],['8:40','부스 준비','부스 설치 · 소속 동아리실'],
+       ['9:20','체험 1부','A팀 부스 운영 / B팀 체험'],['10:40','체험 2부','B팀 부스 운영 / A팀 체험'],['12:00','부스 정리','각 동아리실']],
+  noon:[['12:20','점심 식사','각 반 교실 · 강당 버스킹 12:20~12:50']],
+  pm: [['13:20','공연마당','장기자랑 및 레크리에이션 · 강당'],['15:25','폐회식 및 정리','교내 정리 · 15:55 마침']]
 };
-const ENDS = {'08:30':'08:40','08:40':'09:20','09:20':'10:40','10:40':'12:00','12:00':'12:20','12:20':'13:20','13:20':'15:55'};
+const ENDS = {'8:30':'8:40','8:40':'9:20','9:20':'10:40','10:40':'12:00','12:00':'12:20','12:20':'13:20','13:20':'15:25','15:25':'15:55'};
 
 const ACTS = {
-  1: [['Jingle Bell Rock\nLast Christmas','예다움 관악부','합주'],
-      ['부채춤','1-3','무용'],
-      ['행복하지 말아요 - 엠씨더맥스','김OO','노래'],
-      ['최악의 세대 댄스','김OO 외 3명','댄스'],
-      ['수퍼노바, 드라마 - 에스파\n로데오 - Lah Pat','고OO 외 3명','댄스'],
-      ['트윙클 - 소피루비\n보핍보핍 - 티아라\n젠틀맨 - 싸이','박OO 외 9명','댄스'],
-      ['TT, 치얼업 - 트와이스','한OO 외 11명','댄스'],
-      ['What is love? - 트와이스\nChu~♡ - f(x)\nCandy - NCT DREAM','윤슬(댄스 동아리)','댄스']],
-  2: [['이글루 - 키스오브라이프\nThirsty - 에스파\nRude - 하츠투하츠\n블랙맘바 - 에스파','크라운(댄스 동아리)','댄스'],
-      ['뜨거운 안녕 - 싸이','김OO 외 4명','댄스'],
-      ['내 얘길 들어봐 - NCT WISH','한OO 외 7명','댄스'],
-      ['사건의 지평선 - 윤하','김OO 외 1명','노래'],
-      ['뿜뿜 - 모모랜드\nGee - 소녀시대\n붐바스틱','박OO 외 11명','댄스'],
-      ['빠빠빠 REmix - 크레용팝','신OO 외 6명','댄스'],
-      ['네온, WDA - 에스파','조OO 외 3명','댄스'],
-      ['비밀번호 486 - 윤하\n시간을 달리네 - 한로로\n붉은노을 - YB밴드','곽OO 외 5명','합주']]
+  1: [['Franco Cesarini - Alpina Fanfare\nYato Manabu - March Sky Blue Dream','예다움 관악부','합주'],
+      ['가오춤, Tell me - 원더걸스\n영화 써니 OST','주OO 외 7명','댄스'],
+      ['이 밤이 지나면 - 김연우','김OO 외 1명','노래'],
+      ['눈이 오잖아 - 이무진(feat. 헤이즈)\nHAPPY - Day6','이OO 외 2명','노래'],
+      ['Abracadabra - 브라운아이드걸스','김OO 외 10명','댄스'],
+      ['뽕짝 오엠지, XXL - 영파씨\nNo Doubt - 엔하이픈','유OO 외 4명','댄스'],
+      ['Guaya - Eva Simons\nToxic - Britney Spears','이OO','댄스'],
+      ['내 얘길 들어봐 - NCT WISH 외 3곡','크라운(댄스 동아리)','댄스']],
+  2: [['부채춤','1-5 (22명)','무용'],
+      ['광화문에서 - 규현','고OO 외 1명','노래'],
+      ['0+0 - 한로로','배OO','노래'],
+      ['Like Jennie(리믹스) - 제니','조OO 외 1명','댄스'],
+      ['Pink Hoodie - aespa 외 2곡','김OO 외 7명','댄스'],
+      ['Hollywood Action - 보이넥스트도어 외 2곡','임OO 외 4명','댄스'],
+      ['Antifreeze - 백예린','곽OO 외 5명','밴드'],
+      ['사랑할 수밖에 - 볼빨간사춘기\n맞네 - LUCY','강OO 외 7명','밴드']]
 };
 
-/* 부스: 이름 → [체험 내용, 종류] (2026 동아리 체험부스 운영표 기준) */
+/* 부스: 이름 → [체험 내용, 종류] */
 const INFO = {
-  '각 나오는 자들':['전통매듭 속 숨겨진 수학 원리를 찾아라!','게임·체험'],
-  '공감제작소':['공감을 그리고 행복을 만드는 페이스페인팅&슈링클스','만들기'],
-  '공예하는 궁예':['다양한 재료로 나만의 스노우볼 만들기','만들기'],
-  '꼼지락꼼지락':['걱정 DOWN! 행복 UP! 걱정 인형 만들기','만들기'],
-  '골라 꾸는 꿈':['진로카드 메모리 게임을 통한 직업 탐색 체험','게임·체험'],
-  '역사쏙쏙':['현대판 과거시험!','퀴즈·문화'],
-  '우당탕 스포츠단':['꽝 없는 스포츠 뽑기! 랜덤으로 스포츠 뽑아 체력 기르기','게임·체험'],
-  '딥실라주':['다양한 향을 탐색하고 나만의 향수 만들기','만들기'],
-  '브레인보드':['한판 어때? 보드게임으로 펼치는 짜릿한 두뇌 대결!','게임·체험'],
-  '슬라임팩토리':['말랑말랑 촉감 연구소! 나만의 특별한 슬라임 만들기','만들기'],
-  '아트클라스':['슈링클스·타투 스티커·추억의 뽑기로 즐기는 레트로 체험','만들기'],
-  '옥툰':['두뇌 풀가동! 몸으로 한판 승부!','게임·체험'],
-  '지구지킴이':['다꾸 말고 에코꾸! 나만의 파우치·텀블러 만들기','만들기'],
-  '한입연구소':['쫀득쫀득 달콤한 과일 모찌 만들기','먹거리'],
-  '알쓸아는척':['토론 보드게임으로 심사위원을 설득하는 논리 대결','게임·체험'],
-  '게임의 왕국':['종류별 보드게임 대결 후 도장을 획득하라!','게임·체험'],
-  '피구퀸':['캐치! 캐치!! 피구 대결의 최종 승자는 누구?','게임·체험'],
-  '꿈빛파티시엘':['코코아밤 만들기','먹거리'],
-  '미니DIY':['톡톡 튀는 나만의 키보드 감성! 개성 넘치는 키캡 키링 제작','만들기'],
-  '뷰티연구소':['나만의 뷰티 완성! 퍼스널컬러 진단과 DIY 화장품 만들기','만들기'],
-  '어린이탐정':['단서를 찾아라! 탈출의 열쇠를 찾아라!','게임·체험'],
-  '영어랑':['영어 단어 대결부터 미션 도전, 폴라로이드 추억 남기기까지!','퀴즈·문화'],
-  '윤슬':['Stage 404! 4단계 퀘스트를 해결하라!','게임·체험'],
-  '인내심쭉쭉':['클레이로 나만의 개성 있는 애완돌 만들기','만들기'],
-  '한뼘공방':['세상에 하나뿐인 나만의 비즈 액세서리','만들기'],
-  '온새미로':['코미디 연극 공연 ‘헨젤과 그레텔’','공연·관람'],
-  '과학탐구반':['나만의 감성을 컵에 담다! 나만의 커스텀컵 제작','만들기'],
-  '여중추리반':['단서와 수수께끼를 풀어 탈출하는 방탈출 체험','게임·체험'],
-  '크라운':['신나는 DDR 게임으로 펼치는 짜릿한 댄스 배틀','게임·체험'],
-  '옥녀시네마기록부':['영화 보GO! 퀴즈 맞추GO!','공연·관람'],
-  '윈드걸스':['사라진 단원! 미스터리 단서를 풀고 탈출하는 공포 방탈출','게임·체험'],
-  '옥여발리걸즈':['피지컬 챌린지! 점프 슛과 패스로 겨루는 스포츠 대결','게임·체험'],
-  '학부모회 간식코너':['맛으로 전하는 행복! 정성 가득한 먹거리 나눔','먹거리']
+  '찰칵! 웃음폭탄':['크리스마스와 연말을 기념하는 추억 사진 찍기','사진'],
+  'PY 동예':['간단한 도예 작품 만들기 체험','만들기'],
+  '불꽃 스매싱':['탁구를 이용한 다양한 게임','게임·체험'],
+  '뷰티 플라워':['나만의 컬러 찾기, 인증샷 찍기','사진'],
+  '은휘T바라봐':['다트, 룰렛, 탁구공 넣기','게임·체험'],
+  '스트레스 프리':['슬라임 만들기 체험','만들기'],
+  '국가대표':['유도, 육상, 소프트 테니스 간이 경기','게임·체험'],
+  '다드미':['미니트리, 양말 눈사람, 생활 소품 만들기','만들기'],
+  '어서와 일본은 처음이지':['종이접기, 일본 문화 퀴즈, 켄다마·깅교스쿠이 체험','퀴즈·문화'],
+  '영어랑':['영어 소원트리, 미국·영국 문화 체험','퀴즈·문화'],
+  '비즈공예':['비즈 팔찌, 휴대폰 줄 만들기','만들기'],
+  '내 세계 여행':['크리스마스 키링 만들기, 수어와 점자를 활용한 키링 만들기','만들기'],
+  '옥여중 사교클럽':['비즈 책갈피, 키링 만들기','만들기'],
+  '일러스트 너다움':['에코 파우치 만들기','만들기'],
+  '계란호라이':['고요 속의 외침','게임·체험'],
+  '아트리움':['슈링클스 만들기, 추억의 뽑기','만들기'],
+  '여중추리반':['방탈출','게임·체험'],
+  '네이처 클로버':['책갈피·키링 만들기, 환경 퀴즈 게임','만들기'],
+  '케이팝 연구소':['리본을 활용한 응원봉 꾸미기','만들기'],
+  '조명 아래':['연극 관람 with 팝콘','공연·관람'],
+  '빵종원':['빼빼로 만들기','먹거리'],
+  '베이킹 동아리':['건빵 만들기','먹거리'],
+  '크라운':['저스트 댄스로 댄스부를 이겨라','게임·체험'],
+  '환경수호자':['친환경 다육 화분 만들기','만들기'],
+  '프리즘':['인물 퀴즈, 춤 이름 맞추기, 포즈 취하기','퀴즈·문화'],
+  '아트 프리즘':['아크릴 무드등 만들기','만들기'],
+  '과학탐구반':['광섬유 트리 만들기','만들기'],
+  '유스컴스트루':['퀴즈 맞추기, 소원트리','퀴즈·문화'],
+  '다문화동아리':['전통놀이 체험, 다문화 과거시험','퀴즈·문화'],
+  '레츠끼끼':['아이돌 퀴즈 맞추기, 사진 찍기','퀴즈·문화'],
+  '유앤아이':['배구부를 이겨라','게임·체험'],
+  '하이! 큐!':['배구 체험하기','게임·체험'],
+  '향기공예 동아리':['향기 공예품 만들기','만들기'],
+  '윈드걸스':['음악 관련 퀴즈','퀴즈·문화'],
+  '학부모회':['간식코너 (떡볶이, 어묵)','먹거리']
 };
 /* 지도: 건물 → 층(위층부터) → [실 이름, 부스...] */
 const MAP = [
-  ['행복관', [
-    ['4층', [['3-6','옥툰'],['3-5','옥녀시네마기록부'],['3-4','꼼지락꼼지락'],['학생쉼터2'],['홈베이'],['2학년연구실'],['영어교과실'],['학습자료실'],['영어교과실2'],['상담실'],['수학실','각 나오는 자들'],['자료실']]],
-    ['3층', [['3-3','미니DIY'],['3-2','슬라임팩토리'],['3-1'],['3학년연구실'],['2-5','뷰티연구소'],['학생자치실'],['2-6','게임의 왕국'],['2-7','딥실라주']]],
-    ['2층', [['미래수업준비실'],['교무행정지원팀'],['방송실'],['교장실'],['2-1','공예하는 궁예'],['2-2','알쓸아는척'],['보건실'],['학생쉼터1'],['2-3','인내심쭉쭉'],['2-4'],['홈베이','온새미로']]],
-    ['1층', [['교육정보실'],['등사실'],['행정실'],['향목도서관'],['체력건강교실2'],['Wee Class']]]
+  ['교실동', [
+    ['4층', [['2-6'],['2-5'],['2-4','크라운'],['교원휴게실'],['2학년연구실'],['영어교과실'],['학습자료실'],['영어교과실2','케이팝 연구소'],['수학교과실','여중추리반']]],
+    ['3층', [['2-3','네이처 클로버'],['2-2','레츠끼끼'],['2-1','옥여중 사교클럽'],['행복꿈터2'],['3학년연구실'],['3-4','계란호라이'],['학생자치실'],['3-5','은휘T바라봐'],['3-6','스트레스 프리']]],
+    ['2층', [['미래수업준비실'],['교무행정지원팀'],['방송실'],['교장실'],['행복꿈터1'],['3-1','아트리움'],['3-2','향기공예 동아리'],['보건실'],['3-3','찰칵! 웃음폭탄'],['학생상담실']]],
+    ['1층', [['교육정보실'],['행정실'],['현관'],['향목도서관'],['체력건강교실2'],['Wee Class']]]
   ]],
   ['씨앗관', [
-    ['3층', [['1-4','영어랑'],['1-5','공감제작소'],['화장실'],['진로진학상담실','골라 꾸는 꿈'],['상담실','어린이탐정'],['미술실']]],
-    ['2층', [['1학년연구실'],['1-1'],['1-2','지구지킴이'],['화장실'],['1-3','브레인보드']]],
-    ['1층', [['체육동아리실'],['통합교육반','한뼘공방'],['통합교육반'],['화장실'],['기술실','학부모회 간식코너'],['가정실','꿈빛파티시엘','한입연구소']]]
+    ['3층', [['1-5','뷰티 플라워'],['1-6'],['1-7','환경수호자'],['진로실','다드미'],['미술실','PY 동예']]],
+    ['2층', [['1학년연구실'],['1-1','영어랑'],['1-2','어서와 일본은 처음이지'],['1-3','일러스트 너다움'],['1-4','조명 아래']]],
+    ['1층', [['체육동아리실','불꽃 스매싱'],['통합교육지원반','내 세계 여행'],['통합교육지원반','비즈공예'],['기술실','학부모회'],['가정실','빵종원','베이킹 동아리']]]
   ]],
-  ['나래관', [
-    ['2층', [['음악실2','윈드걸스'],['체력건강교실'],['교육공동체실','여중추리반'],['미술실2','아트클라스'],['화장실']]],
-    ['1층', [['음악실1','역사쏙쏙'],['창의융합실'],['홈베이','크라운'],['관악실'],['악기실'],['화장실']]]
-  ]],
-  ['과학관', [
-    ['1층', [['물리·지학실','윤슬'],['현관'],['화학·생물실','과학탐구반'],['사무실']]]
+  ['나래관·과학관', [
+    ['2층', [['음악실2','윈드걸스'],['체력건강교실','프리즘'],['교육공동체실'],['미술실2','아트 프리즘'],['물리·지학실','과학탐구반'],['생물·화학실','다문화동아리']]],
+    ['1층', [['음악실1','유스컴스트루'],['창의융합실'],['홈베이'],['관악실'],['악기실'],['사무실'],['회의실']]]
   ]],
   ['체육관', [
-    ['1층', [['체육관','우당탕 스포츠단'],['체육관','피구퀸'],['체육관','옥여발리걸즈']]]
+    ['1층', [['체육관','국가대표'],['체육관','유앤아이'],['체육관','하이! 큐!']]]
   ]]
 ];
 const isClass = r => /^\d-\d$/.test(r);
 const roomLabel = r => isClass(r) ? r+' 교실' : r;
-const TBD='위치 확인 중';
-const where = (s,sep) => s.b===TBD ? roomLabel(s.r)+' (건물 확인 중)' : s.b+' '+s.f+sep+roomLabel(s.r);
 const SPOTS = [];   // {bldg, floor, room, booths}
 MAP.forEach(([b,floors])=>floors.forEach(([f,rooms])=>rooms.forEach(([r,...bs])=>{ if(bs.length) SPOTS.push({b,f,r,bs}); })));
 const BOOTHS = SPOTS.flatMap(s=>s.bs.map(n=>({n,a:INFO[n][0],k:INFO[n][1],spot:s})));
@@ -504,7 +440,7 @@ function renderBooths(){
   } else {
     const list=BOOTHS.filter(x=>(bsel==='전체'||x.spot.b===bsel)&&match(x.n,q));
     $('blist').innerHTML = list.length ? list.map(x=>`<button type="button" class="booth" data-s="${SPOTS.indexOf(x.spot)}"><h3>${esc(x.n)}</h3><p>${esc(x.a)}</p>
-      <span class="pill">${esc(x.k)}</span><span class="loc">${esc(where(x.spot,' · '))}</span></button>`).join('')
+      <span class="pill">${esc(x.k)}</span><span class="loc">${esc(x.spot.b+' '+x.spot.f+' · '+roomLabel(x.spot.r))}</span></button>`).join('')
       : '<div class="empty">찾는 부스가 없어요. 다른 말로 찾아보세요.</div>';
   }
 }
@@ -513,10 +449,11 @@ function openSpot(i, from){
   const bg=document.createElement('div'); bg.className='sheet-bg';
   bg.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-t">
     <button type="button" class="closeb" aria-label="닫기">×</button>
-    <div class="where" id="sheet-t">${esc(where(s,' · '))}</div>
+    <div class="where" id="sheet-t">${esc(s.b+' '+s.f+' · '+roomLabel(s.r))}</div>
     ${s.bs.map(n=>`<article><span class="pill">${esc(INFO[n][1])}</span><h3>${esc(n)}</h3><p>${esc(INFO[n][0])}</p>
-      <dl><dt>위치</dt><dd>${esc(where(s,', '))}</dd>
-      <dt>운영</dt><dd>체험 1부 09:20~10:40<br>체험 2부 10:40~12:00</dd></dl></article>`).join('')}
+      <dl><dt>위치</dt><dd>${esc(s.b+' '+s.f+', '+roomLabel(s.r))}</dd>
+      <dt>운영</dt><dd>체험 1부 9:20~10:40<br>체험 2부 10:40~12:00</dd>
+      <dt>참고</dt><dd>A팀·B팀이 번갈아 부스를 운영해요</dd></dl></article>`).join('')}
   </div>`;
   let closed=false;
   const close=()=>{ if(closed) return; closed=true; document.removeEventListener('keydown',onKey);
@@ -532,7 +469,7 @@ function openSpot(i, from){
 renderBooths();
 
 /* 탭 */
-const VIEWS=['invite','schedule','booths','stage'];
+const VIEWS=['invite','schedule','booths','stage','busking'];
 let cur=null, token=0;
 const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 function show(){
@@ -554,10 +491,9 @@ function show(){
 window.addEventListener('hashchange',show);
 /* 부스 안내: 칸 하나 눌러 보기 */
 const BT_KEY='hyangmok-booth-tip-2026';
-let btActive=false, coachPending=false, replayCoach=()=>{}, afterCoach=null;
+let btActive=false, coachPending=false, replayCoach=()=>{};
 function boothTutorial(){
   let seen=false; try{ seen=localStorage.getItem(BT_KEY)==='1'; }catch(e){}
-  if(splashOn){ splashReady.then(()=>setTimeout(boothTutorial,300)); return; }
   if(seen||btActive||coachPending||cur!=='booths'||mode!=='map'||!$('coach').hidden) return;
   const tile=document.querySelector('#map button.room'); if(!tile) return;
   btActive=true;
@@ -591,26 +527,24 @@ function boothTutorial(){
   const KEY='hyangmok-coach-2026', coach=$('coach'), nav=document.querySelector('nav.tabs');
   let seen=false; try{ seen=localStorage.getItem(KEY)==='1'; }catch(e){}
   let shown=false; coachPending=!seen;
-  const hide=(ok)=>{ if(!shown) return; shown=false; try{localStorage.setItem(KEY,'1')}catch(e){}
-    const next=ok===true?afterCoach:null; afterCoach=null;
-    coach.classList.remove('open'); nav.classList.remove('hint'); setTimeout(()=>{coach.hidden=true; coachPending=false; if(next) next(); else if(cur==='booths') boothTutorial();},300); };
+  const hide=()=>{ if(!shown) return; shown=false; try{localStorage.setItem(KEY,'1')}catch(e){}
+    coach.classList.remove('open'); nav.classList.remove('hint'); setTimeout(()=>{coach.hidden=true; coachPending=false; if(cur==='booths') boothTutorial();},300); };
   const start=()=>{ if(shown) return; shown=true; coachPending=true; coach.hidden=false; nav.classList.add('hint');
     requestAnimationFrame(()=>requestAnimationFrame(()=>coach.classList.add('open'))); $('coach-ok').focus({preventScroll:true}); };
   replayCoach=start;
-  if(!seen) splashReady.then(()=>setTimeout(start,350));
-  coach.addEventListener('click',()=>hide(true));
+  if(!seen) setTimeout(start,700);
+  coach.addEventListener('click',hide);
   nav.addEventListener('click',hide);
   window.addEventListener('hashchange',hide);
   document.addEventListener('keydown',e=>{ if(e.key==='Escape') hide(); });
 }
-/* 도움말 */
-function helpBooth(){
+/* 도움말: 안내 다시 보기 */
+$('help-menu').addEventListener('click',e=>{ e.stopPropagation(); replayCoach(); });
+$('help-booth').addEventListener('click',()=>{
   try{ localStorage.removeItem(BT_KEY); }catch(e){}
   if(mode!=='map'){ mode='map'; document.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.mode==='map')); renderBooths(); }
   if(cur==='booths') boothTutorial(); else location.hash='booths';
-}
-/* 도움말 버튼: 메뉴 안내 → (알겠어요) → 부스 지도 안내를 차례로 다시 보여 주기 */
-$('help-open').addEventListener('click',()=>{ afterCoach=helpBooth; replayCoach(); });
+});
 /* 좌우로 밀어서 메뉴 이동 */
 let sx=0, sy=0, skip=false;
 const mainEl=document.querySelector('main');
